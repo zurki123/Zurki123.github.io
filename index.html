@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zurki | Roblox Scripter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#090909;color:#eee;font-family:Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;border-bottom:1px solid #222;position:sticky;top:0;background:#090909;z-index:5}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+nav a{color:#aaa;margin-left:22px;font-size:13px}
+nav a:hover{color:white}
+section{padding:85px 10%;scroll-margin-top:75px}
+.hero{min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.tag{color:#999;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(48px,8vw,85px);line-height:1.1;margin:20px 0}
+h2{font-size:34px;margin-bottom:12px}
+h3{font-size:19px;margin-bottom:12px}
+p{color:#aaa}
+.line{width:45px;height:2px;background:#fff;margin:20px 0}
+.button{display:inline-block;border:1px solid #555;padding:12px 22px;margin:25px 10px 0 0;font-size:13px}
+.button:hover{background:white;color:black}
+.sub{margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
+.card{border:1px solid #292929;background:#101010;padding:25px;border-radius:7px}
+.card p{font-size:14px}
+.number{font-size:12px;color:#777;letter-spacing:2px;margin-bottom:15px}
+.pill{display:inline-block;border:1px solid #383838;padding:4px 10px;margin:5px 4px 0 0;font-size:11px;color:#aaa}
+.code{background:#080808;border:1px solid #303030;border-radius:7px;overflow:hidden;margin-top:20px}
+.codehead{padding:12px 16px;border-bottom:1px solid #292929;color:#999;font-size:12px;display:flex;justify-content:space-between}
+pre{padding:20px;overflow-x:auto;font-size:12px;line-height:1.8;color:#ddd}
+code{font-family:monospace}
+.explain{padding:20px;border-top:1px solid #292929}
+.explain p{font-size:14px;margin:8px 0}
+.muted{color:#777;font-size:12px}
+footer{padding:35px 10%;border-top:1px solid #222;color:#777;font-size:12px}
+#contact{background:#101010}
+@media(max-width:650px){
+nav{padding:18px 5%;flex-wrap:wrap;gap:12px}
+nav a{margin-left:10px;font-size:11px}
+section{padding:65px 7%}
+.hero{min-height:450px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">ZURKI.</div>
+<div>
+<a href="#about">ABOUT</a>
+<a href="#skills">SKILLS</a>
+<a href="#work">WORK</a>
+<a href="#contact">CONTACT</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="tag">ROBLOX DEVELOPER / SCRIPTING</div>
+<h1>Turning ideas<br>into reality.</h1>
+<p>I'm Zurki, a Roblox scripter with 3 years of experience using Lua and Luau. I build systems, solve problems and help bring game ideas to life.</p>
+<div>
+<a class="button" href="#work">VIEW MY WORK ↓</a>
+<a class="button" href="#contact">CONTACT ME</a>
+</div>
+</section>
+
+<section id="about">
+<div class="tag">01 / INTRODUCTION</div>
+<div class="line"></div>
+<h2>About Me.</h2>
+<p>I'm a dedicated Roblox scripter with 3 years of experience. I enjoy developing custom systems, improving gameplay and solving challenging scripting problems. I'm hardworking, reliable and always willing to learn new techniques.</p>
+<div class="grid">
+<div class="card"><h3>3 Years</h3><p>Roblox scripting experience</p></div>
+<div class="card"><h3>15 Hours</h3><p>Available weekly, every day</p></div>
+<div class="card"><h3>Lua / Luau</h3><p>Languages I work with</p></div>
+</div>
+</section>
+
+<section id="skills">
+<div class="tag">02 / EXPERTISE</div>
+<div class="line"></div>
+<h2>My Skills.</h2>
+<p class="sub">Systems and features I have experience working with.</p>
+<div class="grid">
+<div class="card"><h3>GUI Systems</h3><p>User interfaces, buttons, menus and interactive screens.</p></div>
+<div class="card"><h3>Data Saving</h3><p>Saving and loading player data and game progress.</p></div>
+<div class="card"><h3>Admin Systems</h3><p>Administrative tools and permission-based commands.</p></div>
+<div class="card"><h3>Leaderboards</h3><p>Displaying player statistics and achievements.</p></div>
+<div class="card"><h3>Interactive Systems</h3><p>Gameplay interactions and custom mechanics.</p></div>
+<div class="card"><h3>Custom Scripts</h3><p>Building scripts around specific game requirements.</p></div>
+</div>
+</section>
+
+<section id="work">
+<div class="tag">03 / CODE SHOWCASE</div>
+<div class="line"></div>
+<h2>How I Script.</h2>
+<p class="sub">Example code breakdowns demonstrating scripting concepts. These are illustrative examples, not claimed client projects.</p>
+
+<div class="card">
+<div class="number">EXAMPLE 01 / DATA SAVING</div>
+<h3>Player Data System</h3>
+<p>A simplified example of saving and loading player data using Roblox DataStoreService.</p>
+<div class="code">
+<div class="codehead"><span>DataStoreExample.server.lua</span><span>Luau</span></div>
+<pre><code>local DataStoreService =
+    game:GetService("DataStoreService")
+
+local PlayerData =
+    DataStoreService:GetDataStore("PlayerData")
+
+game.Players.PlayerAdded:Connect(function(player)
+    local success, data = pcall(function()
+        return PlayerData:GetAsync(player.UserId)
+    end)
+
+    if success then
+        print("Player data loaded!")
+    else
+        warn("Could not load player data")
+    end
+end)</code></pre>
+</div>
+<div class="explain">
+<h3>Code Breakdown</h3>
+<p><b>1. DataStoreService:</b> Accesses Roblox's data storage service.</p>
+<p><b>2. GetDataStore:</b> Gets the named data store.</p>
+<p><b>3. PlayerAdded:</b> Runs when a player joins.</p>
+<p><b>4. GetAsync:</b> Attempts to retrieve saved player data.</p>
+<p><b>5. pcall:</b> Handles errors without crashing the script.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<div class="number">EXAMPLE 02 / INTERACTIVE GUI</div>
+<h3>Button Interaction</h3>
+<p>A basic example of connecting a GUI button to an action.</p>
+<div class="code">
+<div class="codehead"><span>ButtonExample.client.lua</span><span>Luau</span></div>
+<pre><code>local button =
+    script.Parent
+
+button.MouseButton1Click:Connect(function()
+    print("Button clicked!")
+end)</code></pre>
+</div>
+<div class="explain">
+<h3>Code Breakdown</h3>
+<p><b>1. script.Parent:</b> References the button's parent object.</p>
+<p><b>2. MouseButton1Click:</b> Detects when the button is clicked.</p>
+<p><b>3. Connect:</b> Connects the click event to a function.</p>
+<p><b>4. Function:</b> Runs the action when clicked.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<div class="number">EXAMPLE 03 / LEADERBOARD</div>
+<h3>Player Statistics</h3>
+<p>A simple example of creating a leaderboard statistic.</p>
+<div class="code">
+<div class="codehead"><span>LeaderboardExample.server.lua</span><span>Luau</span></div>
+<pre><code>game.Players.PlayerAdded:Connect(function(player)
+    local folder = Instance.new("Folder")
+    folder.Name = "leaderstats"
+    folder.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = folder
+end)</code></pre>
+</div>
+<div class="explain">
+<h3>Code Breakdown</h3>
+<p><b>1. PlayerAdded:</b> Detects a player joining.</p>
+<p><b>2. Folder:</b> Creates the leaderboard container.</p>
+<p><b>3. leaderstats:</b> Roblox recognizes this folder for its player leaderboard.</p>
+<p><b>4. IntValue:</b> Creates a numerical Coins statistic.</p>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="tag">04 / GET IN TOUCH</div>
+<div class="line"></div>
+<h2>Let's Work Together.</h2>
+<p>Looking for a Roblox scripter for your next project? I'm open to opportunities and negotiable payment arrangements.</p>
+<div class="card" style="margin-top:25px">
+<h3>Discord</h3>
+<p>Zurki.yt</p>
+<p class="muted">Feel free to contact me about development opportunities.</p>
+</div>
+</section>
+
+<footer>
+ZURKI. &nbsp; | &nbsp; ROBLOX SCRIPTER
+<br>© 2026 Zurki. All rights reserved.
+</footer>
+
+</body>
+</html>
